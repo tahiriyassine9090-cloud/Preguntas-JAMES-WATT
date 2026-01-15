@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preguntas sobre James Watt</title>
+  <style>
+    /* Estilo general */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+    }
+
+    main {
+      background: rgba(255,255,255,0.1);
+      padding: 30px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      width: 100%;
+      max-width: 500px;
+      text-align: center;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    button {
+      background: rgba(255,255,255,0.2);
+      border: none;
+      padding: 10px;
+      border-radius: 10px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: rgba(255,255,255,0.4);
+      transform: scale(1.05);
+    }
+
+    #pregunta {
+      font-size: 18px;
+      min-height: 70px;
+      animation: fade 0.3s ease;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      margin-top: 30px;
+      font-size: 0.9rem;
+      text-align: center;
+      color: rgba(255,255,255,0.7);
+    }
+
+    @media (max-width: 500px) {
+      .buttons { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Preguntas sobre James Watt</h1>
+    <p>Haz clic en un número para ver la pregunta</p>
+  </header>
+
+  <main>
+    <div class="buttons">
+      <button onclick="mostrar(1)">1</button>
+      <button onclick="mostrar(2)">2</button>
+      <button onclick="mostrar(3)">3</button>
+      <button onclick="mostrar(4)">4</button>
+      <button onclick="mostrar(5)">5</button>
+      <button onclick="mostrar(6)">6</button>
+      <button onclick="mostrar(7)">7</button>
+      <button onclick="mostrar(8)">8</button>
+      <button onclick="mostrar(9)">9</button>
+      <button onclick="mostrar(10)">10</button>
+    </div>
+
+    <div id="pregunta"></div>
+  </main>
+
+  <footer>
+    Mini sitio web educativo sobre James Watt – Creado por ti 😏
+  </footer>
+
+  <script>
+    const preguntas = [
+      "¿En qué año y lugar nació James Watt?",
+      "¿En qué ciudad trabajó como artesano de instrumentos científicos?",
+      "¿Qué máquina mejoró James Watt?",
+      "¿Qué invento importante introdujo para mejorar la máquina de vapor?",
+      "¿Qué efecto tuvo su mejora en la eficiencia de la máquina de vapor?",
+      "¿Con qué persona se asoció James Watt para desarrollar sus inventos?",
+      "¿Qué gran periodo histórico fue impulsado gracias a sus mejoras?",
+      "¿Cómo funciona la máquina de vapor según el texto?",
+      "¿En qué año y lugar falleció James Watt?",
+      "¿Por qué se le dio su nombre (“watt”) a una unidad de potencia en 1882?"
+    ];
+
+    function mostrar(num) {
+      const p = document.getElementById("pregunta");
+      p.style.animation = "none";
+      p.offsetHeight;
+      p.style.animation = "fade 0.3s ease";
+      p.innerText = preguntas[num - 1];
+    }
+  </script>
+
+</body>
+</html>
